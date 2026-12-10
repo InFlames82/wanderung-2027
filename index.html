@@ -6,6 +6,7 @@
 <title>Schnapsbrunnen-Wochenende · Sasbachwalden · Sommer 2027</title>
 <meta name="description" content="Zwei Wandertage im Nordschwarzwald: Schnapsbrunnenweg 2 und Hornisgrinde-Gipfelrunde. Touren, Ablauf, Unterkunft und Einkehr-Tipps für 4 Wanderer.">
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="leaflet/leaflet.css">
 <style>
   @font-face {
     font-family: 'Fraunces';
@@ -286,6 +287,20 @@
   footer a { color: var(--green-dark); text-decoration: none; font-weight: 600; }
   footer a:hover { text-decoration: underline; }
 
+  #map {
+    position: relative;
+    z-index: 0;
+    height: 480px;
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .map-legend { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: var(--ink-muted); }
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+  .swatch-amber { background: var(--amber); }
+  .swatch-green { background: var(--green); }
+
   @media (max-width: 640px) {
     .timeline li { grid-template-columns: 1fr; gap: 6px; }
     .tour { padding: 22px 20px; }
@@ -350,6 +365,18 @@
           <a class="primary" href="https://www.komoot.com/de-de/smarttour/24426618" target="_blank" rel="noopener">Tour auf Komoot öffnen</a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section id="karte">
+    <div class="wrap">
+      <h2>Karte</h2>
+      <p class="section-sub">Beide Touren auf einen Blick – zum Reinzoomen und Erkunden.</p>
+      <div id="map" role="img" aria-label="Karte mit beiden Wanderrouten"></div>
+      <div class="map-legend">
+        <span class="legend-item"><span class="swatch swatch-amber"></span>Tag 1 · Schnapsbrunnenweg 2</span>
+        <span class="legend-item"><span class="swatch swatch-green"></span>Tag 2 · Hornisgrinde-Runde</span>
+      </div>
     </div>
   </section>
 
@@ -448,6 +475,36 @@
     <span class="legal">· <a href="datenschutz.html">Datenschutz</a></span>
   </div>
 </footer>
+
+<script src="leaflet/leaflet.js"></script>
+<script src="tracks.js"></script>
+<script>
+(function () {
+  var tr = window.wanderTracks;
+  if (!tr || !window.L) return;
+  var map = L.map('map', { scrollWheelZoom: false });
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
+  }).addTo(map);
+
+  var amber = '#b8793c', green = '#2e5d3c';
+  var bounds = L.latLngBounds([]);
+
+  function drawTrack(coords, color) {
+    var latlngs = coords.map(function (c) { return [c[0], c[1]]; });
+    L.polyline(latlngs, { color: color, weight: 4, opacity: 0.9 }).addTo(map);
+    L.circleMarker(latlngs[0], { radius: 6, color: '#fff', weight: 2, fillColor: color, fillOpacity: 1 }).addTo(map);
+    L.circleMarker(latlngs[latlngs.length - 1], { radius: 6, color: '#fff', weight: 2, fillColor: color, fillOpacity: 1 }).addTo(map);
+    bounds.extend(latlngs);
+  }
+
+  drawTrack(tr.schnapsbrunnen2, amber);
+  drawTrack(tr.hornisgrinde, green);
+  map.fitBounds(bounds.pad(0.1));
+  map.on('click', function () { map.scrollWheelZoom.enable(); });
+})();
+</script>
 
 </body>
 </html>
