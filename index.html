@@ -300,6 +300,7 @@
   .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
   .swatch-amber { background: var(--amber); }
   .swatch-green { background: var(--green); }
+  .swatch-blue { background: #3b6fb0; }
 
   @media (max-width: 640px) {
     .timeline li { grid-template-columns: 1fr; gap: 6px; }
@@ -389,11 +390,12 @@
   <section id="karte">
     <div class="wrap">
       <h2>Karte</h2>
-      <p class="section-sub">Beide Touren auf einen Blick – zum Reinzoomen und Erkunden. Die Saschwaller-Steig-Alternative (Tag 2, Option B) teilt sich den Aufstieg mit der Hornisgrinde-Runde und endet in Unterstmatt.</p>
+      <p class="section-sub">Alle Touren auf einen Blick – zum Reinzoomen und Erkunden.</p>
       <div id="map" role="img" aria-label="Karte mit beiden Wanderrouten"></div>
       <div class="map-legend">
         <span class="legend-item"><span class="swatch swatch-amber"></span>Tag 1 · Schnapsbrunnenweg 2</span>
-        <span class="legend-item"><span class="swatch swatch-green"></span>Tag 2 · Hornisgrinde-Runde</span>
+        <span class="legend-item"><span class="swatch swatch-green"></span>Tag 2 · Option A · Hornisgrinde-Runde</span>
+        <span class="legend-item"><span class="swatch swatch-blue"></span>Tag 2 · Option B · Saschwaller Steig</span>
       </div>
     </div>
   </section>
@@ -486,30 +488,6 @@
     </div>
   </section>
 
-  <section id="zeit">
-    <div class="wrap">
-      <h2>Beste Zeit &amp; Feste</h2>
-      <p class="section-sub">Unten im Tal kann es im Hochsommer heiß und schwül werden – auf der Hornisgrinde ist es dagegen immer ein paar Grad kühler. Hier unsere Empfehlungen fürs Wochenende.</p>
-      <div class="tips">
-        <div class="tip">
-          <h4>☀️ Hitze im Tal</h4>
-          <p>Der Schnapsbrunnenweg (Tag 1) führt viel durch sonnige Weinberge – im Juli/August früh starten und viel Wasser mitnehmen. Der Bergtag bleibt durch die schattige Gaishöll-Schlucht und die Höhenlage angenehm.</p>
-        </div>
-        <div class="tip">
-          <h4>🎵 Empfehlung: TONarten-Wochenende (14.–17. Aug 2027)</h4>
-          <p>Musikfestival in Sasbachwalden – mit den berühmten Konzerten oben im SWR-Funkturm auf der Hornisgrinde (Sa 14. &amp; So 15. Aug). Tagsüber wandern, abends Konzert.</p>
-        </div>
-        <div class="tip">
-          <h4>🍷 Kühler &amp; genussvoller: September</h4>
-          <p>Im September wird's angenehmer zum Wandern. In Kappelrodeck gibt's dann die „Kulinarische Schnapsbrunnentour" – passt perfekt zum Schnapsbrunnen-Thema.</p>
-        </div>
-        <div class="tip">
-          <h4>🥂 Das große Fest: Erntedank- &amp; Weinfest (1.–3. Okt 2027)</h4>
-          <p>Das Winzerfest mit Festzelt und großem Umzug ist der Jahreshöhepunkt. Kühles Herbstwetter zum Wandern – aber kein Sommer mehr.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -531,7 +509,7 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
   }).addTo(map);
 
-  var amber = '#b8793c', green = '#2e5d3c';
+  var amber = '#b8793c', green = '#2e5d3c', blue = '#3b6fb0';
   var bounds = L.latLngBounds([]);
 
   function drawTrack(coords, color) {
@@ -544,6 +522,7 @@
 
   drawTrack(tr.schnapsbrunnen2, amber);
   drawTrack(tr.hornisgrinde, green);
+  if (tr.saschwaller) drawTrack(tr.saschwaller, blue);
   map.fitBounds(bounds.pad(0.1));
   map.on('click', function () { map.scrollWheelZoom.enable(); });
 })();
