@@ -1,0 +1,74 @@
+/* src/style.css */
+:root {
+  --cd-blau: #006ab3;
+  --cd-dunkelblau: #004990;
+  --cd-grau: #c8cdcf;
+  --bs-primary: #006ab3;
+  --bs-primary-rgb: 0, 106, 179;
+  --bs-link-color: #006ab3;
+  --bs-link-color-rgb: 0, 106, 179;
+  --bs-link-hover-color: #004990;
+  --bs-link-hover-color-rgb: 0, 73, 144;
+}
+
+body {
+  background: #f4f6f7;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--cd-blau);
+  --bs-btn-border-color: var(--cd-blau);
+  --bs-btn-hover-bg: var(--cd-dunkelblau);
+  --bs-btn-hover-border-color: var(--cd-dunkelblau);
+  --bs-btn-active-bg: var(--cd-dunkelblau);
+  --bs-btn-active-border-color: var(--cd-dunkelblau);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cd-blau);
+  --bs-btn-border-color: var(--cd-blau);
+  --bs-btn-hover-bg: var(--cd-blau);
+  --bs-btn-hover-border-color: var(--cd-blau);
+  --bs-btn-active-bg: var(--cd-dunkelblau);
+  --bs-btn-active-border-color: var(--cd-dunkelblau);
+}
+
+.bg-cd-dunkel { background: var(--cd-dunkelblau); }
+.bg-cd-blau { background: var(--cd-blau); }
+.bg-cd-grau { background: var(--cd-grau); }
+.text-cd { color: var(--cd-dunkelblau); }
+.border-cd { border-color: var(--cd-grau) !important; }
+
+.hero {
+  background: linear-gradient(180deg, var(--cd-dunkelblau) 0%, var(--cd-blau) 100%);
+  color: #fff;
+}
+
+.hero svg { display: block; width: 100%; height: auto; }
+
+.vorschlag-tab.active {
+  background: var(--cd-dunkelblau) !important;
+  border-color: var(--cd-dunkelblau) !important;
+  color: #fff !important;
+}
+
+.karte {
+  height: 340px;
+  border-radius: .5rem;
+  border: 1px solid var(--cd-grau);
+  background: #e9ecef;
+}
+
+.unsicher {
+  border-bottom: 1px dashed #b58105;
+  cursor: help;
+}
+
+.kennzahl {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .karte { height: 260px; }
+}
