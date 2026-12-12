@@ -40,13 +40,13 @@ onMounted(() => {
         .addTo(karte)
       return
     }
-    const punkte = tour.punkte.map(p => [p.lat, p.lng])
+    const punkte = (tour.punkte || []).map(p => [p.lat, p.lng])
     if (!track && punkte.length > 1) {
       L.polyline(punkte, { color: farbe, weight: 4, opacity: 0.85, dashArray: '8 8' })
         .bindTooltip(`${tour.name} (schematisch)`)
         .addTo(karte)
     }
-    const allePunkte = [...tour.punkte, ...(tour.extra || [])]
+    const allePunkte = [...(tour.punkte || []), ...(tour.extra || [])]
     allePunkte.forEach(p => {
       const key = `${p.lat},${p.lng},${farbe}`
       if (gesehen.has(key)) return

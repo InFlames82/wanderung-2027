@@ -1,6 +1,6 @@
 # Wanderwochenende 2027
 
-Live: https://inflames82.github.io/wanderung-2027/
+Live: https://inflames82.github.io/wanderung-2027/ (Plan Hinterzarten)
 
 Die Seite im Hauptverzeichnis (index.html, assets/) ist der fertige Build.
 Der Quellcode (Vite + Vue 3 + Pinia + Bootstrap 5 + Leaflet) liegt in `quelle/`.

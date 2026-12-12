@@ -1,8 +1,8 @@
 <!-- src/components/DatenschutzSeite.vue -->
 <script setup>
-import { useVorschlagStore } from '../stores/vorschlaege.js'
+import { usePlanStore } from '../stores/plan.js'
 
-const store = useVorschlagStore()
+const store = usePlanStore()
 </script>
 
 <template>
@@ -40,10 +40,10 @@ const store = useVorschlagStore()
 
     <h2 class="h5 text-cd mt-4">Externe Links</h2>
     <p>
-      Die Seite verlinkt auf Tourenportale, Unterkünfte und Tourismusseiten (z. B. Komoot, Outdooractive, hochschwarzwald.de).
+      Die Seite verlinkt auf Tourenportale, Unterkünfte und Tourismusseiten (z. B. ich-geh-wandern.de, hochschwarzwald.de, schwarzwald-tourismus.info).
       Erst wenn du einen Link anklickst, wird die fremde Seite aufgerufen. Dort gelten deren Datenschutzbestimmungen.
     </p>
 
-    <button type="button" class="btn btn-outline-primary mt-3" @click="store.setAktiv('uebersicht')">← zurück zur Übersicht</button>
+    <button type="button" class="btn btn-outline-primary mt-3" @click="store.gehe('start')">← zurück zum Plan</button>
   </article>
 </template>

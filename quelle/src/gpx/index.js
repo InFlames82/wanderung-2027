@@ -1,6 +1,6 @@
 // src/gpx/index.js
-// Lädt alle GPX-Dateien aus diesem Ordner. Dateiname = Tour-ID aus src/data/vorschlaege.js,
-// z. B. hornisgrinde.gpx, feldbergsteig.gpx, rothaus.gpx.
+// Lädt alle GPX-Dateien aus diesem Ordner. Dateiname = Tour-ID aus src/data/plan.js,
+// z. B. heimatpfad.gpx, feldberg-runde.gpx, rothaus.gpx.
 const dateien = import.meta.glob('./*.gpx', { eager: true, query: '?raw', import: 'default' })
 
 export function gpxPunkte (tourId) {

@@ -72,3 +72,4 @@ body {
 @media (max-width: 576px) {
   .karte { height: 260px; }
 }
+.abschnitt { scroll-margin-top: 80px; margin-bottom: 3rem; }
